@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Neon Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1 class="logo">HANGMAN<span>NEON</span></h1>
+            <button id="leaderboard-btn" class="btn secondary-btn">🏆 Leaderboard</button>
+        </header>
+
+        <div class="main-content">
+            <div class="visual-panel">
+                <svg id="hangman-svg" viewBox="0 0 200 250">
+                    <line x1="20" y1="230" x2="180" y2="230" class="structural-beam" />
+                    <line x1="60" y1="230" x2="60" y2="20" class="structural-beam" />
+                    <line x1="60" y1="20" x2="140" y2="20" class="structural-beam" />
+                    <line x1="140" y1="20" x2="140" y2="50" class="structural-beam" />
+                    
+                    <circle cx="140" cy="72" r="20" id="part-0" class="body-element" />  <line x1="140" y1="92" x2="140" y2="155" id="part-1" class="body-element" /> <line x1="140" y1="110" x2="110" y2="135" id="part-2" class="body-element" /> <line x1="140" y1="110" x2="170" y2="135" id="part-3" class="body-element" /> <line x1="140" y1="155" x2="110" y2="200" id="part-4" class="body-element" /> <line x1="140" y1="155" x2="170" y2="200" id="part-5" class="body-element" /> </svg>
+            </div>
+
+            <div class="game-panel">
+                <div class="word-section">
+                    <div id="word-display" class="word-display">_ _ _ _ _</div>
+                </div>
+
+                <div class="info-metrics">
+                    <div class="metric-box">
+                        <span class="label">Mistakes:</span>
+                        <div id="wrong-letters" class="wrong-letters">-</div>
+                    </div>
+                    <div class="metric-box">
+                        <span class="label">Lives Left:</span>
+                        <span id="lives-count" class="lives-count">6</span>
+                    </div>
+                </div>
+
+                <div id="keyboard" class="keyboard-grid"></div>
+                
+                <button id="new-game-btn" class="btn primary-btn">🎮 Reset Game Board</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-modal" class="modal-overlay">
+        <div class="modal-card">
+            <h2 id="modal-title">STATUS</h2>
+            <p id="modal-message">Description text goes here.</p>
+            <p id="modal-word-reveal"></p>
+            
+            <div id="score-submission" class="score-input-area">
+                <p>Calculated Score: <span id="final-score">0</span></p>
+                <input type="text" id="player-name" placeholder="Enter Pilot Initial" maxlength="15">
+                <button id="submit-score-btn" class="btn action-btn">Submit Record</button>
+            </div>
+            
+            <button id="modal-close-btn" class="btn primary-btn">Launch Again</button>
+        </div>
+    </div>
+
+    <div id="leaderboard-modal" class="modal-overlay">
+        <div class="modal-card wide-card">
+            <h2>🏆 DATABASE LEADERBOARD</h2>
+            <div class="table-scroll-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>High Score</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body"></tbody>
+                </table>
+            </div>
+            <button id="close-leaderboard-btn" class="btn secondary-btn">Return to Control Room</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
